@@ -1,0 +1,657 @@
+/*
+ * SLATE CINEMA — Jellyfin Web — v0.1.7 / preview
+ * Original, lightweight matte-slate theme. Dark theme foundation.
+ * Designed for Jellyfin Web 12.x and legacy-compatible selectors.
+ * Use with Jellyfin's built-in Dark theme.
+ *
+ * Trial: Settings > Display > Custom CSS (if available).
+ * Server-wide: Dashboard > Branding > Custom CSS.
+ * Back up any existing CSS first. Replace, do not stack themes.
+ * Rollback: restore the previous CSS and reload the client.
+ *
+ * No remote imports, external fonts, JavaScript, background images,
+ * additional API calls or dependencies. No hidden navigation.
+ * Native Jellyfin layouts, authentication and players stay in control.
+ * TV/console branding confirmed by user in v0.1.2; later visual refinements await device testing.
+ */
+
+/* 1. Palette — use Jellyfin's own theme tokens where present. */
+:root, body {
+  --jf-palette-background-default: #141b23 !important;
+  --jf-palette-background-defaultImage: none !important;
+  --jf-palette-background-paper: #1e2832 !important;
+  --jf-palette-AppBar-defaultBg: #10171e !important;
+  --jf-palette-AppBar-gradient: none !important;
+  --jf-palette-text-primary: #f3f6f8 !important;
+  --jf-palette-text-secondary: #b5c1cb !important;
+  --jf-palette-primary-main: #72d8cb !important;
+  --jf-palette-primary-mainChannel: 114 216 203 !important;
+  --jf-palette-primary-dark: #5fbfb5 !important;
+  --jf-palette-primary-contrastText: #102321 !important;
+  --jf-palette-secondary-main: #72d8cb !important;
+  --jf-palette-secondary-mainChannel: 114 216 203 !important;
+  --jf-palette-secondary-contrastText: #102321 !important;
+  --jf-palette-action-hover: #283743 !important;
+  --jf-palette-action-focus: #30434b !important;
+  --jf-palette-divider: #364550 !important;
+  --jf-palette-FilledInput-bg: #202b35 !important;
+  --jf-palette-FilledInput-borderColor: #50606d !important;
+  --jf-palette-Button-inheritContainedBg: #283743 !important;
+  --jf-palette-Button-inheritContainedHoverBg: #344550 !important;
+  --jf-card-borderRadius: 0.55em !important;
+}
+
+/* 2. Legacy web surfaces. Leave player and backdrop positioning alone. */
+html, .backgroundContainer, .nowPlayingPlaylist {
+  background-color: #141b23 !important;
+  background-image: none !important;
+}
+.skinHeader-withBackground, .mainDrawer, .drawer-open {
+  background-color: #10171e !important;
+  background-image: none !important;
+  color: #f3f6f8 !important;
+  box-shadow: none !important;
+}
+.dialog, .appfooter, .nowPlayingBar,
+.formDialogHeader:not(.formDialogHeader-clear),
+.formDialogFooter:not(.formDialogFooter-clear) {
+  background-color: #1e2832 !important;
+  color: #f3f6f8 !important;
+  box-shadow: none !important;
+}
+.paperList, .visualCardBox,
+.cardBox:not(.visualCardBox) .cardPadder {
+  background-color: #1e2832 !important;
+}
+.cardText-secondary,
+.fieldDescription, .secondaryText, .nowPlayingBarSecondaryText,
+.listItem .secondary {
+  color: #b5c1cb !important;
+}
+
+.cardFooter-vibrant .cardText-secondary { color: inherit !important; }
+
+/* 3. Art, typography, and progress — do not alter native card widths,
+ * image aspect ratios, carousel overflow or spatial-navigation geometry.
+ */
+.cardBox:not(.visualCardBox) .cardPadder,
+.cardContent, .cardImageContainer, .cardOverlayContainer,
+.itemDetailImage, .visualCardBox {
+  border-radius: 0.55em;
+}
+.cardText-first, .listItemBodyText:not(.secondary) {
+  font-weight: 500;
+}
+.sectionTitle, .pageTitle {
+  font-weight: 600;
+}
+.itemProgressBarForeground:not(.itemProgressBarForeground-recording) {
+  background-color: #72d8cb !important;
+}
+.itemProgressBar {
+  background-color: #394650;
+}
+.button-submit {
+  color: #102321 !important;
+  background: #72d8cb !important;
+}
+.button-submit:hover, .button-submit:focus {
+  background: #a7e9e0 !important;
+  color: #102321 !important;
+}
+.emby-tab-button-active {
+  color: #72d8cb !important;
+  font-weight: 600;
+}
+.navMenuOption-selected {
+  background: #263b42 !important;
+  color: #a7e9e0 !important;
+}
+.countIndicator, .playedIndicator {
+  background-color: #72d8cb !important;
+  color: #102321 !important;
+}
+
+/* 4. Forms: no custom login or credentials. */
+.emby-input, .emby-textarea, .emby-select-withcolor {
+  border-radius: 0.35em;
+}
+.emby-input:focus, .emby-textarea:focus,
+.emby-select-withcolor:focus {
+  border-color: #72d8cb !important;
+}
+
+/* 5. Modern React/MUI surfaces. Only style actual toolbar contents;
+ * never add an opaque background to the empty movie-player app bar.
+ */
+.MuiAppBar-root {
+  color: #f3f6f8;
+  box-shadow: none;
+}
+.MuiDrawer-paper, .MuiDialog-paper, .MuiMenu-paper,
+.MuiPopover-paper {
+  background-color: #1e2832 !important;
+  background-image: none !important;
+  color: #f3f6f8 !important;
+}
+.MuiButton-containedPrimary {
+  background-color: #72d8cb !important;
+  color: #102321 !important;
+  box-shadow: none !important;
+}
+.MuiButton-containedPrimary:hover, .MuiButton-containedPrimary:focus {
+  background-color: #a7e9e0 !important;
+}
+.MuiTab-root.Mui-selected {
+  color: #72d8cb !important;
+}
+.MuiTabs-indicator, .MuiLinearProgress-bar {
+  background-color: #72d8cb;
+}
+.MuiButtonBase-root.Mui-focusVisible {
+  outline: 2px solid #72d8cb;
+  outline-offset: -2px;
+}
+
+/* 6. Older TV engines: plain focus rings, no added shadows/blur, no
+ * scaling or animations introduced. Preserve the stock focus mechanism.
+ * The Jellyfin display layout must be TV (or automatically detected).
+ */
+.layout-tv .card:focus .cardScalable,
+.layout-tv .card:focus .cardBox.visualCardBox {
+  border-color: #72d8cb !important;
+  outline: 3px solid #72d8cb;
+  outline-offset: -3px;
+}
+.layout-tv .listItem:focus {
+  background-color: #30434b !important;
+  outline: 2px solid #72d8cb;
+  outline-offset: -2px;
+}
+.layout-tv .emby-button.show-focus:focus,
+.layout-tv .paper-icon-button-light.show-focus:focus {
+  outline: 3px solid #72d8cb;
+  outline-offset: -3px;
+}
+.layout-tv .card, .layout-tv .cardScalable,
+.layout-tv .cardBox, .layout-tv .cardOverlayContainer {
+  transition: none !important;
+}
+.layout-tv .skinHeader-withBackground,
+.layout-tv .mainDrawer,
+.layout-tv .nowPlayingBar {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 7. Keyboard accessibility and reduced motion. Separate selectors
+ * prevent unsupported :focus-visible/:focus-within from invalidating
+ * traditional focus rules on old web engines.
+ */
+.card:focus-visible .cardScalable,
+.listItem:focus-visible {
+  outline: 2px solid #72d8cb;
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .cardScalable, .cardBox, .cardOverlayContainer,
+  .emby-tab-button, .MuiButtonBase-root {
+    transition: none !important;
+  }
+}
+
+/* Phone/tablet/laptop intentionally inherit native responsive card sizes,
+ * touch targets, playback controls and scroll behaviour. In first-pass
+ * tests, ensure both portrait and landscape and the LG pointer work.
+ *
+ * For a genuinely lower-memory setup, turn off optional backdrop displays
+ * and other heavy extras in native Jellyfin settings if available.
+ * CSS cannot detect reliable free RAM or cap native artwork/decoder memory.
+ */
+
+
+/* 8. Small theme identity and version marker in the modern server/home
+ * link. The existing button dimensions and navigation widths are retained.
+ * Narrow/mobile headers are left alone; no overlay covers the media player.
+ */
+@media (min-width: 760px) {
+  .layout-desktop .MuiAppBar-root .MuiToolbar-root a.MuiButton-sizeLarge[href="#/"],
+  .layout-tv .MuiAppBar-root .MuiToolbar-root a.MuiButton-sizeLarge[href="#/"] {
+    position: relative;
+    padding-top: 2px !important;
+    padding-bottom: 14px !important;
+  }
+  .layout-desktop .MuiAppBar-root .MuiToolbar-root a.MuiButton-sizeLarge[href="#/"]::after,
+  .layout-tv .MuiAppBar-root .MuiToolbar-root a.MuiButton-sizeLarge[href="#/"]::after {
+    content: "Slate Cinema · v0.1.7";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 0.65em;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    line-height: 1.15;
+    color: #72d8cb;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
+
+/* 9. Classic TV header (including web-based console clients).
+ * The TV skin displays the square Jellyfin icon rather than the modern
+ * desktop server-name link. Add a text-only marker alongside that icon.
+ * Keep header geometry, focus targets and playback overlays untouched.
+ */
+@media (min-width: 760px) {
+  .layout-tv .skinHeader .headerLeft .pageTitleWithDefaultLogo {
+    position: relative;
+    overflow: visible !important;
+  }
+  .layout-tv .skinHeader .headerLeft .pageTitleWithDefaultLogo::after {
+    content: "Slate Cinema · v0.1.7";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    margin-left: 0.65rem;
+    transform: translateY(-50%);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    line-height: 1.2;
+    color: #72d8cb;
+    text-indent: 0;
+    text-shadow: none;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
+
+/* 10. Library polish: consistent artwork corners and readable hierarchy.
+ * No changes to card dimensions, text wrapping, carousel spacing,
+ * focus positions, image resolution or native playback controls.
+ */
+.sectionTitle {
+  color: #f3f6f8;
+  font-weight: 600;
+  letter-spacing: 0.012em;
+}
+.cardText-first {
+  color: #f3f6f8;
+  font-weight: 600;
+}
+.cardText-secondary {
+  letter-spacing: 0.01em;
+}
+.cardFooter-vibrant .cardText-first {
+  color: inherit;
+}
+.cardImageContainer {
+  background-color: #202b35;
+}
+.layout-tv .card:focus .cardText-first {
+  color: #a7e9e0;
+}
+.layout-tv .card:focus .cardFooter-vibrant .cardText-first {
+  color: inherit;
+}
+.layout-tv .card:focus .cardScalable {
+  outline: 3px solid #72d8cb;
+  outline-offset: -3px;
+}
+
+/* 11. Homepage and navigation refinement.
+ * Only native controls and home section spacing are styled. No hidden
+ * tabs, new overlays, changes to scroll containers or focus geometry.
+ */
+
+/* Extra breathing room between home headings and their artwork. */
+#homeTab .sectionTitleContainer-cards,
+.homePage .sectionTitleContainer-cards {
+  padding-bottom: 0.25em;
+}
+#homeTab .sectionTitleContainer-cards .sectionTitle,
+.homePage .sectionTitleContainer-cards .sectionTitle {
+  color: #f3f6f8;
+  font-weight: 600;
+}
+
+/* Classic home/library navigation: quiet inactive tabs and a clear
+ * active state. An inset line does not change the button's dimensions.
+ */
+.headerTabs.sectionTabs .emby-tab-button {
+  color: #b5c1cb;
+}
+.headerTabs.sectionTabs .emby-tab-button.emby-tab-button-active {
+  color: #72d8cb !important;
+  box-shadow: inset 0 -2px 0 #72d8cb;
+}
+.layout-desktop .headerTabs.sectionTabs .emby-tab-button:hover {
+  color: #f3f6f8;
+  background-color: #202b35;
+}
+.layout-tv .headerTabs.sectionTabs .emby-tab-button.show-focus:focus {
+  color: #a7e9e0 !important;
+  outline: 2px solid #72d8cb;
+  outline-offset: -3px;
+}
+
+/* Modern toolbar tabs: use the same colour hierarchy, retaining MUI's
+ * existing indicator, button sizes and focus behavior.
+ */
+.MuiAppBar-root .MuiTab-root {
+  color: #b5c1cb;
+}
+.MuiAppBar-root .MuiTab-root.Mui-selected {
+  color: #72d8cb !important;
+}
+.MuiAppBar-root .MuiTabs-indicator {
+  background-color: #72d8cb;
+}
+.layout-desktop .MuiAppBar-root .MuiTab-root:hover {
+  background-color: #202b35;
+  color: #f3f6f8;
+}
+
+/* 12. Music: use the native audio row markup and user-data state.
+ * These selectors match Jellyfin Web's listview (data-mediatype="Audio").
+ * Keep existing metadata, ordering, action buttons and focus geometry.
+ * Do not invent artist, disc, runtime, queue or favourite data in CSS.
+ */
+.listItem[data-mediatype="Audio"] {
+  border-radius: 0.35em;
+}
+.listItem[data-mediatype="Audio"].listItem-border {
+  border-color: #364550;
+}
+.listItem[data-mediatype="Audio"] .listItemBodyText:not(.secondary) {
+  color: #f3f6f8;
+  font-weight: 600;
+}
+.listItem[data-mediatype="Audio"] .listItemBodyText.secondary {
+  color: #b5c1cb !important;
+  font-weight: 400;
+}
+.listItem[data-mediatype="Audio"] .listItem-indexnumberleft,
+.listItem[data-mediatype="Audio"] .listItemMediaInfo {
+  color: #b5c1cb !important;
+  font-variant-numeric: tabular-nums;
+}
+.layout-desktop .listItem[data-mediatype="Audio"]:hover {
+  background-color: #283743;
+}
+.layout-tv .listItem[data-mediatype="Audio"]:focus {
+  background-color: #30434b !important;
+  outline: 2px solid #72d8cb;
+  outline-offset: -2px;
+}
+.layout-tv .listItem[data-mediatype="Audio"]:focus .listItemBodyText:not(.secondary) {
+  color: #a7e9e0;
+}
+/* Separate rule for newer engines; older engines retain the focus rule above. */
+.listItem[data-mediatype="Audio"]:focus-within {
+  background-color: #30434b;
+}
+
+/* Keep the original heart button, state and activation behaviour. */
+.listItem[data-mediatype="Audio"] .listItemButton[is="emby-ratingbutton"][data-isfavorite="true"] .favorite {
+  color: #ff8295 !important;
+}
+.layout-tv .listItem[data-mediatype="Audio"] .listItemButton:focus {
+  outline: 2px solid #72d8cb;
+  outline-offset: -2px;
+}
+.listItem[data-mediatype="Audio"] .listItemButton:focus-visible {
+  outline: 2px solid #72d8cb;
+  outline-offset: -2px;
+}
+
+/* Audio player's native secondary line: quieter than the track title,
+ * without reducing its size or changing bar height and scroll behavior.
+ */
+.nowPlayingBar .nowPlayingBarSecondaryText {
+  color: #b5c1cb !important;
+  font-weight: 400;
+}
+
+/* 13. Experimental native Now Playing split layout.
+ * Uses actual queue page and live native transport controls. Never
+ * rearrange the album detail page, video OSD or mobile layout.
+ * Only activate on wide layouts with native sticky support. Old
+ * browsers retain the original player; no nested scroll containers.
+ */
+@media (min-width: 900px) and (min-height: 500px) {
+  @supports (position: sticky) {
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons > .nowPlayingInfoContainer,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons > .nowPlayingInfoContainer {
+      position: sticky;
+      top: 5.2em;
+      flex: 0 0 34%;
+      width: 34%;
+      min-width: 0;
+      box-sizing: border-box;
+      flex-direction: column;
+      align-items: stretch;
+      align-self: flex-start;
+      margin: 0 2% 0 0;
+      padding: 0.75em;
+      background-color: #1e2832;
+      border-radius: 0.55em;
+      z-index: 1;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons > .playlistSection,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons > .playlistSection {
+      flex: 1 1 0%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+    /* Remote-device command section stays in its native DOM order; if
+     * present, it occupies a full row rather than squeezing the queue. */
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons > .remoteControlSection,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons > .remoteControlSection {
+      flex: 0 0 100%;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingPageImageContainer,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingPageImageContainer {
+      width: 62%;
+      max-width: 260px;
+      margin: 0 auto 0.75em;
+      flex: 0 0 auto;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingPageImage,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingPageImage {
+      max-height: 25vh;
+      object-fit: contain;
+      box-shadow: none;
+      border-radius: 0.4em;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingInfoControls,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingInfoControls {
+      width: 100%;
+      min-width: 0;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingInfoContainerMedia,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingInfoContainerMedia {
+      min-width: 0;
+      overflow-wrap: break-word;
+      margin-bottom: 0.5em;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingSongName,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingSongName {
+      color: #f3f6f8;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingArtist,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingArtist,
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingAlbum,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingAlbum {
+      color: #b5c1cb;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingButtonsContainer,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingButtonsContainer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingInfoButtons,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingInfoButtons,
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingSecondaryButtons,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingSecondaryButtons {
+      flex-wrap: wrap;
+      flex-shrink: 1;
+      justify-content: center;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingInfoButtons .btnPlayPause,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingInfoButtons .btnPlayPause {
+      color: #72d8cb;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .positionTime,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .positionTime,
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .runtime,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .runtime {
+      color: #b5c1cb;
+      font-variant-numeric: tabular-nums;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingInfoControls .sliderContainer,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingInfoControls .sliderContainer {
+      min-width: 0;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingPositionSliderContainer,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingPositionSliderContainer {
+      min-width: 0;
+      flex: 1 1 auto;
+      margin-left: 0.5em;
+      margin-right: 0.5em;
+    }
+    .layout-desktop #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingInfoControls button:focus,
+    .layout-tv #nowPlayingPage .remoteControlContent.hideVideoButtons .nowPlayingInfoControls button:focus {
+      outline: 2px solid #72d8cb;
+      outline-offset: -2px;
+    }
+  }
+}
+
+/* 14. Experimental album browser: use the existing secondary cover slot
+ * inside the native album ribbon to keep cover, metadata and album
+ * actions together on the left. Actual transport stays on Now Playing.
+ * Scope to real album track-list markup (Audio + playallfromhere).
+ * No artificial track/disc/artist data, no changes to film or mobile.
+ * Engines without :has or sticky preserve native layout.
+ */
+@media (min-width: 900px) and (min-height: 500px) {
+  @supports (position: sticky) and selector(:has(*)) {
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) {
+      padding-top: 5.2em !important;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) > .itemBackdrop {
+      display: none !important;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) > .detailLogo {
+      display: none !important;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) .detailPageWrapperContainer {
+      margin-top: 0 !important;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) .detailPagePrimaryContainer {
+      display: flex;
+      align-items: flex-start;
+      box-sizing: border-box;
+      padding: 0 3.3vw;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) .detailPagePrimaryContainer > .detailImageContainer {
+      display: none !important;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) .detailPagePrimaryContainer > .detailRibbon {
+      position: sticky;
+      top: 5.2em;
+      flex: 0 0 34%;
+      width: 34%;
+      min-width: 0;
+      height: auto;
+      box-sizing: border-box;
+      margin: 0 2% 0 0 !important;
+      padding: 0.75em !important;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      align-self: flex-start;
+      background: #1e2832;
+      border-radius: 0.55em;
+      z-index: 1;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) .detailRibbon .infoWrapper {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      flex: 0 0 auto;
+      padding: 0 !important;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) .detailRibbon .infoWrapper > .detailImageContainer {
+      display: block !important;
+      position: relative;
+      width: 62%;
+      max-width: 260px;
+      margin: 0 auto 0.75em;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) .detailRibbon .infoWrapper > .detailImageContainer .card {
+      position: relative;
+      float: none;
+      top: auto;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      width: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0 !important;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) .detailRibbon .itemName {
+      font-size: 1.2em;
+      white-space: normal;
+      overflow: visible;
+      overflow-wrap: break-word;
+      color: #f3f6f8;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) .detailRibbon .parentName {
+      white-space: normal;
+      overflow-wrap: break-word;
+      color: #b5c1cb;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) .detailRibbon .itemMiscInfo {
+      color: #b5c1cb;
+      font-variant-numeric: tabular-nums;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) .detailRibbon .mainDetailButtons {
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 0.65em 0 0;
+      width: 100%;
+      min-width: 0;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) .detailPagePrimaryContainer > .detailPagePrimaryContent {
+      flex: 1 1 0%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 0 0.5em 0 0 !important;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) #listChildrenCollapsible .listGroupHeader {
+      color: #a7e9e0;
+      font-weight: 600;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) #listChildrenCollapsible .listItem-indexnumberleft {
+      color: #b5c1cb !important;
+      font-variant-numeric: tabular-nums;
+    }
+    :is(.layout-tv, .layout-desktop) #itemDetailPage:has(#listChildrenCollapsible:not(.hide) .listItem[data-type="Audio"][data-action="playallfromhere"]) #listChildrenCollapsible .listItemBodyText.secondary {
+      color: #b5c1cb !important;
+      font-weight: 400;
+    }
+  }
+}
